@@ -1,5 +1,7 @@
 #include <iostream>
 #include <cstdlib> // "Diperlukan untuk system ("cls")"
+#include <cstdio> // "Diperlukan untuk EOF"
+#include <string> // "Diperlukan untuk string"
 
 using namespace std;
 
@@ -92,7 +94,76 @@ int main(){
     void ubahStok() {
         system("cls");
         cout<< "==== UBAH / UPDATE STOK BARANG ====" <<endl;
-        cout<< "(Fungsi ini nanti diisi oleh Dimas)" <<endl;
+        // fungsi ini di isi sama Dimas
+
+        // 1. Cek apakah gudang masih kosong
+        if (jumlahData == 0) {
+            cout<<"Data masih kosong!"<< endl;
+            return;
+        }
+
+        // 2.Cari barang berdasarkan ID
+        string idCari;
+        cout<<"Masukkan ID Barang: ";
+        cin >> idCari;
+
+        int posisi = -1; // artinya belum ditemukan
+        for (int i = 0; i < jumlahData; i++) {
+            if (idBarang[i] == idCari) {
+                posisi = i;
+                break;
+            }
+        }
+        if (posisi == -1) {
+            cout<<"Barang dengan ID "<<idCari<<" tidak ditemukan!"<< endl;
+            return;
+        }
+
+        //3. Tampilkan data barang yang ditemukan
+        cout<<"\nNama Barang: "<<namaBarang[posisi]<<endl;
+        cout<<"Stok Saat Ini: "<<stokBarang[posisi]<<endl;
+
+        //4.Pilih jenis perubahan stok
+        cout<<"\n1. Tambah Stok (barang masuk)"<<endl;
+        cout<<"2. Kurangi Stok (barang keluar)"<<endl;
+        cout<<"3. Ganti Jumlah Stok"<<endl;
+        cout<<"Pilih opsi [1-3]: ";
+
+        int jenis;
+         if (!(cin >> jenis) || jenis < 1 || jenis > 3) {
+            cin.clear(); // pulihkan cin jika user mengetik huruf
+            while (cin.peek() != '\n' && cin.peek() != EOF) cin.get(); // buang sisa input
+            cout<< "Pilihan tidak valid! Stok tidak diubah." <<endl;
+            return;
+        }
+
+        //5. Masukkan jumlah 
+        int jumlah;
+        cout<<"Masukkan jumlah: ";
+        if (!(cin >> jumlah) || jumlah < 0) {
+            cin.clear();
+            while (cin.peek() != '\n' && cin.peek() != EOF) cin.get();
+            cout<< "Jumlah harus angka dan tidak boleh negatif! Stok tidak diubah." <<endl;
+            return;
+        }
+
+        //6.Progres perubahan stok
+        if (jenis == 1) {
+        stokBarang[posisi] += jumlah;
+        } else if (jenis == 2) {
+        if (jumlah > stokBarang[posisi]) {
+            cout<< "Stok tidak mencukupi! Stok tidak diubah." <<endl;
+            return;
+        }
+        stokBarang[posisi] -= jumlah;
+        } else {
+        stokBarang[posisi] = jumlah;
+
+    }
+
+    cout<< "\nStok berhasil diperbarui!" <<endl;
+    cout<< "Stok Sekarang : " << stokBarang[posisi] <<endl;
+
     }
 
     void hapusBarang() {
