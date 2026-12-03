@@ -73,8 +73,9 @@ int main(){
     } while (pilihan != 6);
 
     return 0;
+}
 
-    // ---- Implementasi Fungsi Kosong (VOID) [Placeholder] ----
+// ---- Implementasi Fungsi Kosong (VOID) [Placeholder] ----
 
     void tampilkanData() {
         system("cls");
@@ -105,4 +106,3 @@ int main(){
         cout<< "==== PENCARIAN BARANG ====" <<endl;
         cout<< "(Fungsi ini nanti diisi oleh Amir)" <<endl;
     }
-}
