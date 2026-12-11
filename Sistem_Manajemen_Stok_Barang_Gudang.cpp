@@ -154,10 +154,75 @@ int main(){
         cout << "======================================================================" << endl;
     }
 
-    void tambahBarang() {
+void tambahBarang() {
         system("cls");
         cout<< "==== TAMBAH BARANG BARU ====" <<endl;
-        cout<< "(Fungsi ini nanti diisi oleh Rauf)" <<endl;
+        // fungsi ini diisi oleh Rauf
+
+        // 1. Cek apakah gudang sudah penuh
+        if (jumlahData >= MAX_BARANG) {
+            cout << "Gudang penuh! Kapasitas maksimal " << MAX_BARANG << " jenis barang." << endl;
+            return;
+        }
+
+        // 2. Input ID Barang (tidak boleh kembar)
+        string idBaru;
+        cout << "Masukkan ID Barang (contoh: BRG006): ";
+        cin >> idBaru;
+
+        for (int i = 0; i < jumlahData; i++) {
+            if (idBarang[i] == idBaru) {
+                cout << "ID " << idBaru << " sudah dipakai oleh \"" << namaBarang[i]
+                     << "\"! Barang tidak ditambahkan." << endl;
+                return;
+            }
+        }
+
+        // 3. Input Nama Barang (pakai getline agar boleh ada spasi)
+        string namaBaru;
+        cin.ignore(10000, '\n'); // buang sisa Enter dari input ID
+        do {
+            cout << "Masukkan Nama Barang: ";
+            getline(cin, namaBaru);
+            if (namaBaru.empty()) {
+                cout << "Nama barang tidak boleh kosong!" << endl;
+            }
+        } while (namaBaru.empty());
+
+        // 4. Input Stok Awal
+        int stokBaru;
+        cout << "Masukkan Stok Awal: ";
+        if (!(cin >> stokBaru) || stokBaru < 0) {
+            cin.clear();
+            while (cin.peek() != '\n' && cin.peek() != EOF) cin.get();
+            cout << "Stok harus angka dan tidak boleh negatif! Barang tidak ditambahkan." << endl;
+            return;
+        }
+
+        // 5. Input Harga Barang
+        int hargaBaru;
+        cout << "Masukkan Harga Barang (Rp): ";
+        if (!(cin >> hargaBaru) || hargaBaru <= 0) {
+            cin.clear();
+            while (cin.peek() != '\n' && cin.peek() != EOF) cin.get();
+            cout << "Harga harus angka dan lebih dari 0! Barang tidak ditambahkan." << endl;
+            return;
+        }
+
+        // 6. Simpan ke array paralel di posisi paling akhir
+        idBarang[jumlahData]    = idBaru;
+        namaBarang[jumlahData]  = namaBaru;
+        stokBarang[jumlahData]  = stokBaru;
+        hargaBarang[jumlahData] = hargaBaru;
+        jumlahData++;
+
+        // 7. Konfirmasi
+        cout << "\nBarang berhasil ditambahkan!" << endl;
+        cout << "ID Barang   : " << idBaru << endl;
+        cout << "Nama Barang : " << namaBaru << endl;
+        cout << "Stok        : " << stokBaru << endl;
+        cout << "Harga       : Rp " << hargaBaru << endl;
+        cout << "Total jenis barang sekarang: " << jumlahData << endl;
     }
 
     void ubahStok() {
