@@ -167,10 +167,65 @@ int main(){
     }
 
     void hapusBarang() {
-        system("cls");
-        cout<< "==== HAPUS BARANG DARI GUDANG ====" <<endl;
-        cout<< "(Fungsi ini nanti diisi oleh Lidiya)" <<endl;
+    system("cls");
+    cout << "==== HAPUS BARANG DARI GUDANG ====" << endl;
+
+    // 1. Cek apakah data masih kosong
+    if (jumlahData == 0) {
+        cout << "Stok barang kosong." << endl;
+        return;
     }
+
+    // 2. Tampilkan daftar barang yang ada
+    cout << "\nDaftar Barang:\n";
+    for (int i = 0; i < jumlahData; i++) {
+        cout << (i + 1) << ". [" << idBarang[i] << "] " << namaBarang[i]
+             << " | Stok: " << stokBarang[i]
+             << " | Harga: " << hargaBarang[i] << endl;
+    }
+
+    // 3. Pilih nomor urut barang yang akan dihapus
+    int pilih;
+    cout << "\nPilih nomor barang yang dihapus: ";
+    if (!(cin >> pilih)) {
+        cin.clear();
+        while (cin.peek() != '\n' && cin.peek() != EOF) cin.get();
+        cout << "Input harus berupa angka!" << endl;
+        return;
+    }
+
+    if (pilih < 1 || pilih > jumlahData) {
+        cout << "Nomor tidak valid!" << endl;
+        return;
+    }
+
+    int idx = pilih - 1;
+    cout << "\"" << namaBarang[idx] << "\" berhasil dihapus." << endl;
+
+    // 4. Geser elemen array ke kiri agar tidak ada lubang kosong
+    for (int i = idx; i < jumlahData - 1; i++) {
+        idBarang[i] = idBarang[i + 1];
+        namaBarang[i] = namaBarang[i + 1];
+        stokBarang[i] = stokBarang[i + 1];
+        hargaBarang[i] = hargaBarang[i + 1];
+    }
+
+    jumlahData--;
+
+    // 5. Tampilkan daftar stok terbaru setelah penghapusan
+    cout << "\n==== STOK BARANG TERBARU ====" << endl;
+    if (jumlahData == 0) {
+        cout << "Stok barang kosong." << endl;
+    } else {
+        for (int i = 0; i < jumlahData; i++) {
+            cout << (i + 1) << ". [" << idBarang[i] << "] " << namaBarang[i]
+                 << " | Stok: " << stokBarang[i]
+                 << " | Harga: " << hargaBarang[i] << endl;
+        }
+    }
+}
+
+    
 
     void cariBarang() {
         system("cls");
