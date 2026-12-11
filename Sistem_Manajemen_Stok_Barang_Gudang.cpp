@@ -2,6 +2,7 @@
 #include <cstdlib> // "Diperlukan untuk system ("cls")"
 #include <cstdio> // "Diperlukan untuk EOF"
 #include <string> // "Diperlukan untuk string"
+#include <sstream> // "Diperlukan untuk stringstream"
 
 using namespace std;
 
@@ -81,8 +82,76 @@ int main(){
 
     void tampilkanData() {
         system("cls");
-        cout<< "==== DAFTAR STOK BARANG GUDANG ====" <<endl;
-        cout<< "(Fungsi ini nanti diisi oleh Akbar)" <<endl;
+        cout << "======================================================================" << endl;
+        cout << "                     DAFTAR STOK BARANG GUDANG                        " << endl;
+        cout << "======================================================================" << endl;
+        // fungsi ini diisi oleh Akbar
+
+        // Inisialisasi data awal (Beras, Gula, Teh, Kopi, Telur - masing-masing 20 stok)
+        static bool sudahDiisi = false;
+        if (!sudahDiisi && jumlahData == 0) {
+            string initID[]    = {"BRG001", "BRG002", "BRG003", "BRG004", "BRG005"};
+            string initNama[]  = {"Beras", "Gula", "Teh", "Kopi", "Telur"};
+            int initStok[]     = {20, 20, 20, 20, 20};
+            int initHarga[]    = {15000, 17500, 8000, 12000, 28000};
+
+            for (int i = 0; i < 5; i++) {
+                idBarang[i]    = initID[i];
+                namaBarang[i]  = initNama[i];
+                stokBarang[i]  = initStok[i];
+                hargaBarang[i] = initHarga[i];
+            }
+            jumlahData = 5;
+            sudahDiisi = true;
+        }
+
+        // 1. Cek apakah data masih kosong
+        if (jumlahData == 0) {
+            cout << "Data barang masih kosong! Silakan tambah barang terlebih dahulu." << endl;
+            return;
+        }
+
+        // 2. Header Tabel
+        cout << "No.  | ID Barang   | Nama Barang              | Stok    | Harga" << endl;
+        cout << "----------------------------------------------------------------------" << endl;
+
+        int totalStok = 0;
+
+        // 3. Menampilkan seluruh data dari array paralel
+        for (int i = 0; i < jumlahData; i++) {
+            stringstream ssNo; // ubah angka jadi teks
+            ssNo << (i + 1) << ".";
+            string noStr = ssNo.str();
+            while (noStr.length() < 4) noStr += " ";
+
+            string idStr = idBarang[i];
+            while (idStr.length() < 11) idStr += " ";
+
+            string namaStr = namaBarang[i];
+            if (namaStr.length() > 24) {
+                namaStr = namaStr.substr(0, 21) + "...";
+            }
+            while (namaStr.length() < 24) namaStr += " ";
+
+            stringstream ssStok;
+            ssStok << stokBarang[i];
+            string stokStr = ssStok.str();
+            while (stokStr.length() < 7) stokStr += " ";
+
+            cout << noStr << " | "
+                 << idStr << " | "
+                 << namaStr << " | "
+                 << stokStr << " | Rp "
+                 << hargaBarang[i] << endl;
+
+            totalStok += stokBarang[i];
+        }
+
+        // 4. Ringkasan Total
+        cout << "----------------------------------------------------------------------" << endl;
+        cout << "Total Jenis Barang : " << jumlahData << " jenis" << endl;
+        cout << "Total Seluruh Stok : " << totalStok << " unit" << endl;
+        cout << "======================================================================" << endl;
     }
 
     void tambahBarang() {
@@ -227,8 +296,70 @@ int main(){
 
     
 
-    void cariBarang() {
+   void cariBarang() {
         system("cls");
-        cout<< "==== PENCARIAN BARANG ====" <<endl;
-        cout<< "(Fungsi ini nanti diisi oleh Amir)" <<endl;
+        cout << "==== PENCARIAN BARANG ====" << endl;
+        // fungsi ini diisi oleh Amir
+
+        // 1. Cek apakah gudang masih kosong
+        if (jumlahData == 0) {
+            cout << "Data barang masih kosong!" << endl;
+            return;
+        }
+
+        // 2. Pilih metode pencarian
+        cout << "Cari berdasarkan:" << endl;
+        cout << "1. ID Barang" << endl;
+        cout << "2. Nama Barang" << endl;
+        cout << "Pilih metode [1-2]: ";
+
+        int metode;
+        if (!(cin >> metode) || metode < 1 || metode > 2) {
+            cin.clear();
+            while (cin.peek() != '\n' && cin.peek() != EOF) cin.get();
+            cout << "Pilihan tidak valid!" << endl;
+            return;
+        }
+
+        // 3. Proses pencarian berdasarkan pilihan
+        bool ditemukan = false;
+
+        if (metode == 1) {
+            string idCari;
+            cout << "Masukkan ID Barang: ";
+            cin >> idCari;
+
+            for (int i = 0; i < jumlahData; i++) {
+                if (idBarang[i] == idCari) {
+                    cout << "\n--- Barang Ditemukan ---" << endl;
+                    cout << "ID Barang   : " << idBarang[i] << endl;
+                    cout << "Nama Barang : " << namaBarang[i] << endl;
+                    cout << "Stok        : " << stokBarang[i] << endl;
+                    cout << "Harga       : Rp " << hargaBarang[i] << endl;
+                    ditemukan = true;
+                    break;
+                }
+            }
+        } else {
+            string namaCari;
+            cout << "Masukkan Nama Barang: ";
+            cin.ignore(); // membersihkan karakter newline sebelum getline
+            getline(cin, namaCari);
+
+            cout << "\nHasil Pencarian:" << endl;
+            for (int i = 0; i < jumlahData; i++) {
+                // Menggunakan .find() agar pencarian kata kunci (parsial) tetap terbaca
+                if (namaBarang[i].find(namaCari) != string::npos) {
+                    cout << "- [" << idBarang[i] << "] " << namaBarang[i]
+                         << " | Stok: " << stokBarang[i]
+                         << " | Harga: Rp " << hargaBarang[i] << endl;
+                    ditemukan = true;
+                }
+            }
+        }
+
+        // 4. Jika tidak ada data yang cocok
+        if (!ditemukan) {
+            cout << "\nBarang yang dicari tidak ditemukan di gudang." << endl;
+        }
     }
